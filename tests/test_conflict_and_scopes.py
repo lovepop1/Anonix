@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from datamasking import MaskingEngine
+from anonix import MaskingEngine
 
 
 def test_specificity_and_priority_conflict_resolution() -> None:

@@ -10,7 +10,7 @@ from pathlib import Path
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from datamasking import MaskingEngine, export_policy_json_schema
+from anonix import MaskingEngine, export_policy_json_schema
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 

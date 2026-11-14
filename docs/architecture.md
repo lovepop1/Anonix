@@ -1,6 +1,6 @@
 # Architecture & Memory Model
 
-`datamasking-core` is designed as a pure, stateless **AST transformation compiler** with zero network, database, or filesystem side effects.
+`anonix` is designed as a pure, stateless **AST transformation compiler** with zero network, database, or filesystem side effects.
 
 ---
 
@@ -16,7 +16,7 @@
                      bytes / dict + MaskingPolicy
                                   v
 +-------------------------------------------------------------------+
-|                        datamasking-core                           |
+|                        anonix                           |
 |                                                                   |
 |  [Policy Loader] ---> Immutable MaskingPolicy (Pydantic v2)       |
 |                                                                   |
@@ -33,9 +33,9 @@
 +-------------------------------------------------------------------+
 ```
 
-### What Lives in `datamasking-core` vs. Upstream Services
+### What Lives in `anonix` vs. Upstream Services
 
-| Concern | `datamasking-core` | Upstream Gateway / Data Pipeline |
+| Concern | `anonix` | Upstream Gateway / Data Pipeline |
 | :--- | :---: | :---: |
 | Policy schema & validation | Yes | Loads YAML from DB/Git/config |
 | AST parsing, indexing, conflict resolution | Yes | No |

@@ -1,6 +1,6 @@
 # Built-in Techniques & Hierarchies Reference
 
-`datamasking-core` ships with 10 built-in masking techniques and 4 generalization hierarchies. Every technique validates its parameters using a strict Pydantic model (`extra="forbid"`), meaning unknown or misspelled parameter names raise `PolicyValidationError` at policy load time.
+`anonix` ships with 10 built-in masking techniques and 4 generalization hierarchies. Every technique validates its parameters using a strict Pydantic model (`extra="forbid"`), meaning unknown or misspelled parameter names raise `PolicyValidationError` at policy load time.
 
 ---
 

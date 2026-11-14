@@ -1,14 +1,14 @@
 # Policy Specification & Execution Semantics
 
-The masking policy (`MaskingPolicy`) is the **single source of truth** in `datamasking-core`. Nothing in the engine masks, drops, redacts, or bypasses a field unless your policy explicitly declares it.
+The masking policy (`MaskingPolicy`) is the **single source of truth** in `anonix`. Nothing in the engine masks, drops, redacts, or bypasses a field unless your policy explicitly declares it.
 
-This document specifies every field in a policy file and explains step-by-step how `datamasking-core` evaluates a policy against an input document.
+This document specifies every field in a policy file and explains step-by-step how `anonix` evaluates a policy against an input document.
 
 ---
 
 ## 1. IDE Validation & Autocomplete
 
-A Draft 2020-12 JSON Schema is shipped at [`schema/policy.schema.json`](../schema/policy.schema.json) (and can be regenerated anytime via `datamasking schema -o schema/policy.schema.json`).
+A Draft 2020-12 JSON Schema is shipped at [`schema/policy.schema.json`](../schema/policy.schema.json) (and can be regenerated anytime via `anonix schema -o schema/policy.schema.json`).
 
 Add this header line to the top of any YAML policy file to get live validation and autocomplete in VS Code (YAML extension), JetBrains IDEs, and Neovim (`yamlls`):
 
@@ -115,7 +115,7 @@ Both forms undergo identical strict schema validation against `RedactParams`. Pa
 
 ### Caller Roles (`roles`)
 
-`datamasking-core` has **no built-in or magic role names**. Every role name is chosen by you in the policy. If you do not need role-based differentiation, omit `roles` and `role=` entirely.
+`anonix` has **no built-in or magic role names**. Every role name is chosen by you in the policy. If you do not need role-based differentiation, omit `roles` and `role=` entirely.
 
 ```yaml
 roles:
@@ -210,7 +210,7 @@ The format adapter (`json`, `xml`, `yaml`, or `csv`) parses the input bytes into
 - Catalogs scalar leaf nodes not covered by any rule or bulk/passthrough scope into `unmatched_index`.
 
 ### Stage 4: Phase 2 — Deterministic Conflict Resolution
-Whenever two or more rules match the same AST node, `datamasking-core` picks a single winner and records the contest in `result.conflict_log`. Candidates are ranked by the tuple `(priority, specificity_score, -declaration_order)`:
+Whenever two or more rules match the same AST node, `anonix` picks a single winner and records the contest in `result.conflict_log`. Candidates are ranked by the tuple `(priority, specificity_score, -declaration_order)`:
 
 1. **Explicit `priority` (highest wins)**: A rule with `priority: 10` always beats a rule with `priority: 0`.
 2. **Selector Specificity Score (highest wins)**:

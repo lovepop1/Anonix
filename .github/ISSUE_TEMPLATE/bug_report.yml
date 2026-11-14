@@ -28,7 +28,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      placeholder: "Python 3.12, datamasking-core 0.1.0, Ubuntu 24.04"
+      placeholder: "Python 3.12, anonix 0.1.0, Ubuntu 24.04"
     validations:
       required: true
 

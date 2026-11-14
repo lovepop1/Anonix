@@ -1,7 +1,7 @@
 """Example third-party plugin registering a custom ``date_shift`` technique.
 
 Can be imported in Python or passed directly to the CLI via:
-``datamasking mask -i input.json -p policy.yaml --plugin examples/custom_plugin/date_shift.py``
+``anonix mask -i input.json -p policy.yaml --plugin examples/custom_plugin/date_shift.py``
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Any
 
 from pydantic import Field
 
-from datamasking import (
+from anonix import (
     BaseTechnique,
     FormatAdapter,
     MaskingContext,

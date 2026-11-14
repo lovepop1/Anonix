@@ -51,7 +51,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
       - name: Run test suite with coverage
-        run: pytest --cov=datamasking --cov-report=term-missing
+        run: pytest --cov=anonix --cov-report=term-missing
 
   build-dist:
     name: Build Wheel & Source Distribution
@@ -70,7 +70,7 @@ jobs:
         run: |
           python -m venv /tmp/smoke-venv
           /tmp/smoke-venv/bin/pip install dist/*.whl
-          /tmp/smoke-venv/bin/datamasking --version
-          /tmp/smoke-venv/bin/datamasking techniques
-          /tmp/smoke-venv/bin/datamasking formats
+          /tmp/smoke-venv/bin/anonix --version
+          /tmp/smoke-venv/bin/anonix techniques
+          /tmp/smoke-venv/bin/anonix formats
 

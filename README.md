@@ -1,11 +1,11 @@
-# datamasking-core
+# anonix
 
 [![CI](https://github.com/lovepop1/Datamasking-Core/actions/workflows/ci.yml/badge.svg)](https://github.com/lovepop1/Datamasking-Core/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![Typed: PEP 561](https://img.shields.io/badge/typing-PEP_561-informational.svg)](src/datamasking/py.typed)
+[![Typed: PEP 561](https://img.shields.io/badge/typing-PEP_561-informational.svg)](src/anonix/py.typed)
 
-`datamasking-core` is a standalone, policy-driven Python library and CLI for deterministic and statistical de-identification of structured data (`JSON`, `XML`, `YAML`, and `CSV`) entirely in memory.
+`anonix` is a standalone, policy-driven Python library and CLI for deterministic and statistical de-identification of structured data (`JSON`, `XML`, `YAML`, and `CSV`) entirely in memory.
 
 It separates **what** is masked (a declarative `MaskingPolicy` in YAML or Python) from **how** documents are parsed, indexed, conflict-resolved, and transformed in RAM.
 
@@ -14,7 +14,7 @@ It separates **what** is masked (a declarative `MaskingPolicy` in YAML or Python
 ## Design Principles
 
 1. **The Policy Is the Single Source of Truth**
-   `datamasking-core` never applies a hidden default policy, never invents fallback redactions, and contains no hardcoded role names.
+   `anonix` never applies a hidden default policy, never invents fallback redactions, and contains no hardcoded role names.
    - Fields not matched by an active rule remain untouched by default (`unmatched_fields: "preserve"`).
    - Incompatible values raise an explicit `TechniqueExecutionError` by default (`on_error: "raise"`) unless your policy explicitly configures `"preserve"`, `"redact"`, or `"nullify"`.
 2. **Fail-Fast Load-Time Validation**
@@ -96,7 +96,7 @@ k_anonymity:
 ### 2. Python SDK
 
 ```python
-from datamasking import MaskingEngine
+from anonix import MaskingEngine
 
 engine = MaskingEngine.from_file("policy.yaml", salt="your-256-bit-secret-key")
 
@@ -159,21 +159,21 @@ Output (`study_id` and `diagnosis` are untouched because the policy did not targ
 
 ```bash
 # Validate a policy strictly before deployment
-datamasking validate -p examples/quickstart/policy.yaml
+anonix validate -p examples/quickstart/policy.yaml
 
 # Preview which rules would apply without masking values (--dry-run)
-datamasking mask -i examples/quickstart/patients.json -p examples/quickstart/policy.yaml --dry-run
+anonix mask -i examples/quickstart/patients.json -p examples/quickstart/policy.yaml --dry-run
 
 # Mask a file (or pass '-i - -f json' to stream from stdin to stdout)
-datamasking mask \
+anonix mask \
   -i examples/quickstart/patients.json \
   -p examples/quickstart/policy.yaml \
-  -s "$DATAMASKING_SALT" \
+  -s "$ANONIX_SALT" \
   -o masked_patients.json \
   --report audit_report.json
 
 # Export Draft 2020-12 JSON Schema for IDE YAML validation
-datamasking schema -o schema/policy.schema.json
+anonix schema -o schema/policy.schema.json
 ```
 
 ---
@@ -194,7 +194,7 @@ datamasking schema -o schema/policy.schema.json
 ```python
 from typing import Any
 from pydantic import Field
-from datamasking import (
+from anonix import (
     BaseTechnique,
     FormatAdapter,
     MaskingContext,
@@ -232,7 +232,7 @@ class RedactEmailUserTechnique(BaseTechnique):
         adapter.set_value(node, f"***@***.{tld}" if params.keep_tld else "***@***")
 ```
 
-Save to a `.py` file and pass `--plugin ./my_plugin.py` on the CLI, import it in Python, or publish an independent plugin package via `[project.entry-points."datamasking.techniques"]`.
+Save to a `.py` file and pass `--plugin ./my_plugin.py` on the CLI, import it in Python, or publish an independent plugin package via `[project.entry-points."anonix.techniques"]`.
 
 ---
 
@@ -241,7 +241,7 @@ Save to a `.py` file and pass `--plugin ./my_plugin.py` on the CLI, import it in
 - [**Policy Specification & Execution Semantics**](docs/policy-reference.md) — Complete field-by-field reference for `policy.yaml`, how phases 0–4 transform a document, conflict resolution scoring, scopes, roles, and `k`-anonymity.
 - [**Built-in Techniques & Hierarchies**](docs/techniques.md) — Exact parameter schemas, types, defaults, null handling, error behavior, and examples for all 10 techniques and 4 hierarchies.
 - [**Selectors & Format Adapters**](docs/selectors-and-formats.md) — JSONPath, XPath, YAML, and CSV addressing rules, filter predicates, XML attributes/namespaces, and edge cases.
-- [**Extending `datamasking-core`**](docs/extending.md) — Authoring custom techniques, format adapters, hierarchies, and installable `entry_points` plugins.
+- [**Extending `anonix`**](docs/extending.md) — Authoring custom techniques, format adapters, hierarchies, and installable `entry_points` plugins.
 - [**Architecture & Memory Model**](docs/architecture.md) — Multi-phase AST compiler design, complexity, concurrency, and gateway integration boundaries.
 - [**Security & Privacy Model**](docs/security-model.md) — Threat boundaries, HMAC key management, `k`-anonymity caveats, parser hardening, and Python memory lifecycle notes.
 

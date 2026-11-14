@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "datamasking-core"
+name = "anonix"
 version = "0.1.0"
 description = "Declarative, policy-driven, in-memory data masking and k-anonymity library for JSON, XML, YAML, and CSV."
 readme = "README.md"
@@ -59,8 +59,8 @@ dev = [
 ]
 
 [project.scripts]
-datamasking = "datamasking.cli.main:main"
-datamasking-cli = "datamasking.cli.main:main"
+anonix = "anonix.cli.main:main"
+anonix-cli = "anonix.cli.main:main"
 
 [project.urls]
 Homepage = "https://github.com/lovepop1/Datamasking-Core"
@@ -70,7 +70,7 @@ Issues = "https://github.com/lovepop1/Datamasking-Core/issues"
 Changelog = "https://github.com/lovepop1/Datamasking-Core/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/datamasking"]
+packages = ["src/anonix"]
 dev-mode-dirs = ["src"]
 
 [tool.hatch.build.targets.sdist]
@@ -96,7 +96,7 @@ python_functions = ["test_*"]
 addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
-source = ["datamasking"]
+source = ["anonix"]
 branch = true
 
 [tool.coverage.report]
@@ -129,7 +129,7 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = "src"
-packages = ["datamasking"]
+packages = ["anonix"]
 
 [[tool.mypy.overrides]]
 module = ["jsonpath_ng", "jsonpath_ng.*"]

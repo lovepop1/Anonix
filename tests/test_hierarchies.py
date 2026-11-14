@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from datamasking import HierarchyNotFoundError, get_hierarchy, list_hierarchies
+from anonix import HierarchyNotFoundError, get_hierarchy, list_hierarchies
 
 
 def test_builtin_hierarchies_registered() -> None:

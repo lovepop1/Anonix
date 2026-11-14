@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from datamasking import MaskingEngine
+from anonix import MaskingEngine
 
 
 def main() -> None:

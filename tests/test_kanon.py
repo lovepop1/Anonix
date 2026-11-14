@@ -8,7 +8,7 @@ import json
 
 from lxml import etree
 
-from datamasking import MaskingEngine
+from anonix import MaskingEngine
 
 
 def test_kanon_verify_does_not_mutate_data() -> None:

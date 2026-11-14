@@ -1,13 +1,13 @@
 # Changelog
 
-All notable changes to `datamasking-core` are documented in this file.
+All notable changes to `anonix` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.1.0] - 2026-11-03
 
 ### Added
-- Standalone `datamasking-core` Python library and `datamasking` CLI (`mask`, `validate`, `techniques`, `formats`, `schema`).
+- Standalone `anonix` Python library and `anonix` CLI (`mask`, `validate`, `techniques`, `formats`, `schema`).
 - Policy-as-single-source-of-truth execution model:
   - `unmatched_fields` policy control (`preserve` by default; optional `redact`, `nullify`, `suppress`).
   - `on_error` policy and per-rule error control (`raise` by default; optional `preserve`, `redact`, `nullify`).

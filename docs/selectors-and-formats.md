@@ -1,6 +1,6 @@
 # Selectors & Format Adapters Reference
 
-`datamasking-core` parses each supported format into a mutable Abstract Syntax Tree (AST) behind the `FormatAdapter` interface. Selectors locate nodes in that AST without regex scanning or string-splitting raw text.
+`anonix` parses each supported format into a mutable Abstract Syntax Tree (AST) behind the `FormatAdapter` interface. Selectors locate nodes in that AST without regex scanning or string-splitting raw text.
 
 ---
 

@@ -1,6 +1,6 @@
 # Security & Privacy Model
 
-This document states the exact security guarantees provided by `datamasking-core` as well as its cryptographic, statistical, and runtime boundaries.
+This document states the exact security guarantees provided by `anonix` as well as its cryptographic, statistical, and runtime boundaries.
 
 ---
 
@@ -16,8 +16,8 @@ This document states the exact security guarantees provided by `datamasking-core
 
 Deterministic techniques (`pseudonymize` with `consistent=True`, `synthesize` with `deterministic=True`, and `format_preserve` with `deterministic=True`) compute `HMAC-SHA256` keyed with `salt`:
 
-1. **Never commit production salts to policy YAML or source control.** Pass `salt` at runtime via `MaskingEngine(..., salt=...)` or the `DATAMASKING_SALT` environment variable (populated from a secrets manager or KMS).
-2. **Ephemeral Default Key**: When neither `salt` nor `DATAMASKING_SALT` is provided, `MaskingEngine` generates a fresh 256-bit key via `secrets.token_hex(32)`. That prevents rainbow-table or dictionary attacks against low-entropy domains (such as 9-digit SSNs or phone numbers) when cross-run linkability is not needed.
+1. **Never commit production salts to policy YAML or source control.** Pass `salt` at runtime via `MaskingEngine(..., salt=...)` or the `ANONIX_SALT` environment variable (populated from a secrets manager or KMS).
+2. **Ephemeral Default Key**: When neither `salt` nor `ANONIX_SALT` is provided, `MaskingEngine` generates a fresh 256-bit key via `secrets.token_hex(32)`. That prevents rainbow-table or dictionary attacks against low-entropy domains (such as 9-digit SSNs or phone numbers) when cross-run linkability is not needed.
 3. **Low-Entropy Input Warning**: Keyed `HMAC-SHA256` resists offline dictionary attacks **only as long as the HMAC key (`salt`) remains secret**. Any party who possesses `salt` can test candidate SSNs or emails to verify matches.
 
 ---
@@ -54,7 +54,7 @@ Untrusted inputs are hardened against common parser attacks out of the box:
 
 ## 5. In-Memory Lifecycle in CPython
 
-`datamasking-core` performs zero temporary file writes (`tempfile`, swap files, or disk caches are never used). Note, however, standard CPython runtime behavior:
+`anonix` performs zero temporary file writes (`tempfile`, swap files, or disk caches are never used). Note, however, standard CPython runtime behavior:
 - Python `bytes` and `str` objects are immutable in managed heap memory; freed buffers remain in the Python allocator's arena until overwritten or process exit rather than being `memset`-zeroed immediately.
 - Operating system swap should be disabled (`swapoff` / encrypted memory / `mlock` at container level) in high-assurance environments processing regulated PHI/PCI payloads.
 

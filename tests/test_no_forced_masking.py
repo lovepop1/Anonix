@@ -1,6 +1,6 @@
 """Tests verifying the core invariant: Policy is the single source of truth.
 
-Nothing in ``datamasking-core`` may apply a default policy, mutate unmatched
+Nothing in ``anonix`` may apply a default policy, mutate unmatched
 fields without explicit policy instructions, recognize hardcoded magic role
 names, or silently overwrite incompatible values with ``[REDACTED]``.
 """
@@ -15,7 +15,7 @@ import pytest
 import yaml
 from lxml import etree
 
-from datamasking import (
+from anonix import (
     MaskingEngine,
     PolicyValidationError,
     TechniqueExecutionError,

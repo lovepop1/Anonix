@@ -7,7 +7,7 @@ import random
 
 import pytest
 
-from datamasking import MaskingEngine, TechniqueExecutionError
+from anonix import MaskingEngine, TechniqueExecutionError
 
 
 def test_redact_and_preserve_null() -> None:

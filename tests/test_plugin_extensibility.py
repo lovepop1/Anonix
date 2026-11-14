@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from pydantic import BaseModel, Field
 
-import datamasking.plugins as plugins_mod
-from datamasking import (
+import anonix.plugins as plugins_mod
+from anonix import (
     BaseTechnique,
     FormatAdapter,
     Hierarchy,
@@ -24,7 +24,7 @@ from datamasking import (
     register_hierarchy,
     register_technique,
 )
-from datamasking.adapters.json_adapter import JSONAdapter
+from anonix.adapters.json_adapter import JSONAdapter
 
 
 def test_custom_technique_with_plain_pydantic_basemodel_still_rejects_unknown_params() -> None:
@@ -107,7 +107,7 @@ def test_custom_adapter_decorator_with_extension(tmp_path: Path) -> None:
 def test_load_plugin_from_file_and_error_handling(tmp_path: Path) -> None:
     plugin_file = tmp_path / "reverse_plugin.py"
     plugin_file.write_text(
-        "from datamasking import BaseTechnique, register_technique\n"
+        "from anonix import BaseTechnique, register_technique\n"
         "@register_technique('reverse_text')\n"
         "class ReverseTech(BaseTechnique):\n"
         "    def apply(self, adapter, node, params, context):\n"
@@ -156,11 +156,11 @@ def test_discover_entrypoint_plugins(monkeypatch: pytest.MonkeyPatch) -> None:
 
     class FakeEPs:
         def select(self, *, group: str) -> list[FakeEP]:
-            if group == "datamasking.techniques":
+            if group == "anonix.techniques":
                 return [FakeEP("ep_tech", DummyTech)]
-            if group == "datamasking.adapters":
+            if group == "anonix.adapters":
                 return [FakeEP("ep_json", JSONAdapter)]
-            if group == "datamasking.hierarchies":
+            if group == "anonix.hierarchies":
                 return [FakeEP("ep_hier", DummyHierarchy)]
             return []
 
@@ -169,9 +169,9 @@ def test_discover_entrypoint_plugins(monkeypatch: pytest.MonkeyPatch) -> None:
 
     loaded = discover_entrypoint_plugins(force=True)
     assert loaded == [
-        "datamasking.adapters:ep_json",
-        "datamasking.hierarchies:ep_hier",
-        "datamasking.techniques:ep_tech",
+        "anonix.adapters:ep_json",
+        "anonix.hierarchies:ep_hier",
+        "anonix.techniques:ep_tech",
     ]
 
     # Importing a real Python module by dotted path also succeeds

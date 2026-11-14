@@ -1,4 +1,4 @@
-"""Shared hermetic fixtures and registry isolation helpers for ``datamasking-core`` tests."""
+"""Shared hermetic fixtures and registry isolation helpers for ``anonix`` tests."""
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from collections.abc import Iterator
 
 import pytest
 
-import datamasking.adapters.registry as adapter_reg
-import datamasking.hierarchies.base as hierarchy_reg
-import datamasking.plugins as plugins_mod
-import datamasking.techniques.base as tech_reg
+import anonix.adapters.registry as adapter_reg
+import anonix.hierarchies.base as hierarchy_reg
+import anonix.plugins as plugins_mod
+import anonix.techniques.base as tech_reg
 
 SAMPLE_JSON_DOC = b"""{
   "export_batch": "B-100",

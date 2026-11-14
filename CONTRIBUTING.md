@@ -1,4 +1,4 @@
-# Contributing to `datamasking-core`
+# Contributing to `anonix`
 
 Contributions are welcome. Before opening a pull request, please review the architectural principles and quality checks below.
 
@@ -6,7 +6,7 @@ Contributions are welcome. Before opening a pull request, please review the arch
 
 1. **The Policy Is the Single Source of Truth**: Never introduce default policies, implicit field redaction, magic role names, or silent fallback mutations in library code. If a behavior mutates or skips data, it must be explicitly expressed in `MaskingPolicy`.
 2. **Strict Validation at Load Time**: Misspelled policy keys, unregistered techniques, unknown technique parameters, and invalid format-specific selectors must fail fast with `PolicyValidationError` when loading the policy.
-3. **Decoupled Extensibility**: Pipeline phases (`src/datamasking/pipeline/`) must never import concrete classes from `builtins/`. All techniques, format adapters, and generalization hierarchies interact exclusively through their abstract base classes and registries.
+3. **Decoupled Extensibility**: Pipeline phases (`src/anonix/pipeline/`) must never import concrete classes from `builtins/`. All techniques, format adapters, and generalization hierarchies interact exclusively through their abstract base classes and registries.
 4. **Hermetic In-Memory Execution**: Library functions must not write temporary files, mutate global RNG state, or make network calls.
 
 ## Local Development Setup
@@ -39,15 +39,15 @@ ruff format --check src tests examples
 mypy --config-file pyproject.toml src
 
 # 4. Unit, property, and documentation tests
-pytest --cov=datamasking --cov-report=term-missing
+pytest --cov=anonix --cov-report=term-missing
 ```
 
-If you modify any model in `src/datamasking/policy/models.py`, regenerate the JSON Schema before committing:
+If you modify any model in `src/anonix/policy/models.py`, regenerate the JSON Schema before committing:
 
 ```bash
-datamasking schema -o schema/policy.schema.json
+anonix schema -o schema/policy.schema.json
 ```
 
 ## Extending vs. Modifying Core
 
-New domain-specific techniques, formats, or hierarchies do not necessarily require modifying `datamasking-core` itself — see [`docs/extending.md`](docs/extending.md) for how to publish standalone plugin packages using Python `entry_points`. Pull requests adding general-purpose, zero-dependency techniques or hierarchies to `builtins/` should include parameter validation tests, error-mode tests (`on_error`), and documentation in [`docs/techniques.md`](docs/techniques.md).
+New domain-specific techniques, formats, or hierarchies do not necessarily require modifying `anonix` itself — see [`docs/extending.md`](docs/extending.md) for how to publish standalone plugin packages using Python `entry_points`. Pull requests adding general-purpose, zero-dependency techniques or hierarchies to `builtins/` should include parameter validation tests, error-mode tests (`on_error`), and documentation in [`docs/techniques.md`](docs/techniques.md).

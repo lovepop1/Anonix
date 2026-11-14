@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from datamasking import (
+from anonix import (
     PolicyValidationError,
     load_policy_from_dict,
     load_policy_from_file,

@@ -9,7 +9,7 @@ import pytest
 import yaml
 from lxml import etree
 
-from datamasking import (
+from anonix import (
     FormatParseError,
     MaskingEngine,
     SelectorEvaluationError,

@@ -1,4 +1,4 @@
-"""Tests for MaskingEngine APIs and the ``datamasking`` CLI."""
+"""Tests for MaskingEngine APIs and the ``anonix`` CLI."""
 
 from __future__ import annotations
 
@@ -9,12 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from datamasking import FormatParseError, MaskingEngine
-from datamasking.cli.main import main as cli_main
+from anonix import FormatParseError, MaskingEngine
+from anonix.cli.main import main as cli_main
 
 
 def test_engine_max_input_bytes_and_env_salt(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("DATAMASKING_SALT", "env-secret-salt-value")
+    monkeypatch.setenv("ANONIX_SALT", "env-secret-salt-value")
     eng_a = MaskingEngine({"rules": [{"selector": "$.id", "technique": "pseudonymize"}]})
     eng_b = MaskingEngine(
         {"rules": [{"selector": "$.id", "technique": "pseudonymize"}]}, salt="env-secret-salt-value"

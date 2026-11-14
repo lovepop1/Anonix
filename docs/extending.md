@@ -1,12 +1,12 @@
-# Extending `datamasking-core`
+# Extending `anonix`
 
-`datamasking-core` is built around three open registries:
+`anonix` is built around three open registries:
 
 1. **Techniques** (`BaseTechnique` + `@register_technique`)
 2. **Generalization Hierarchies** (`Hierarchy` + `@register_hierarchy`)
 3. **Format Adapters** (`FormatAdapter` + `@register_adapter`)
 
-You never need to fork or edit `src/datamasking/pipeline/` to add new capabilities. Extensions can be registered in-process in Python, loaded dynamically on the CLI with `--plugin`, or distributed as independent pip packages via `entry_points`.
+You never need to fork or edit `src/anonix/pipeline/` to add new capabilities. Extensions can be registered in-process in Python, loaded dynamically on the CLI with `--plugin`, or distributed as independent pip packages via `entry_points`.
 
 ---
 
@@ -19,7 +19,7 @@ from datetime import date, timedelta
 from typing import Any
 from pydantic import Field
 
-from datamasking import (
+from anonix import (
     BaseTechnique,
     FormatAdapter,
     MaskingContext,
@@ -78,7 +78,7 @@ class DateShiftTechnique(BaseTechnique):
 Custom hierarchies work immediately in both `technique: "generalize"` rules and `k_anonymity` (`strategy: "enforce"`):
 
 ```python
-from datamasking import Hierarchy, register_hierarchy
+from anonix import Hierarchy, register_hierarchy
 
 
 @register_hierarchy("icd10")
@@ -118,7 +118,7 @@ class ICD10Hierarchy(Hierarchy):
 To mask an additional wire or file format (for example TOML, NDJSON, or FHIR Bundles), subclass `FormatAdapter` and register it along with its file extensions:
 
 ```python
-from datamasking import FormatAdapter, register_adapter
+from anonix import FormatAdapter, register_adapter
 
 
 @register_adapter("toml", extensions=[".toml"])
@@ -133,7 +133,7 @@ class TOMLAdapter(FormatAdapter):
     ...
 ```
 
-*(Tip: If your format deserializes into Python `dict`/`list` primitives, you can reuse `wrap_tree` and `unwrap_tree` from `datamasking.adapters.node_wrapper` — see `YAMLAdapter` in `src/datamasking/adapters/yaml_adapter.py` as a 45-line reference implementation.)*
+*(Tip: If your format deserializes into Python `dict`/`list` primitives, you can reuse `wrap_tree` and `unwrap_tree` from `anonix.adapters.node_wrapper` — see `YAMLAdapter` in `src/anonix/adapters/yaml_adapter.py` as a 45-line reference implementation.)*
 
 ---
 
@@ -143,13 +143,13 @@ class TOMLAdapter(FormatAdapter):
 Pass either a `.py` file path or an importable module path before policy validation runs:
 
 ```bash
-datamasking validate -p policy.yaml --plugin ./examples/custom_plugin/date_shift.py
-datamasking mask -i input.json -p policy.yaml --plugin ./examples/custom_plugin/date_shift.py
+anonix validate -p policy.yaml --plugin ./examples/custom_plugin/date_shift.py
+anonix mask -i input.json -p policy.yaml --plugin ./examples/custom_plugin/date_shift.py
 ```
 
 ### Option B: Python `load_plugin`
 ```python
-from datamasking import load_plugin
+from anonix import load_plugin
 
 load_plugin("./examples/custom_plugin/date_shift.py")
 ```
@@ -158,15 +158,15 @@ load_plugin("./examples/custom_plugin/date_shift.py")
 Third-party packages can register plugins automatically upon installation by declaring entry points in their `pyproject.toml`:
 
 ```toml
-[project.entry-points."datamasking.techniques"]
+[project.entry-points."anonix.techniques"]
 date_shift = "my_privacy_plugins.date_shift:DateShiftTechnique"
 
-[project.entry-points."datamasking.hierarchies"]
+[project.entry-points."anonix.hierarchies"]
 icd10 = "my_privacy_plugins.icd10:ICD10Hierarchy"
 
-[project.entry-points."datamasking.adapters"]
+[project.entry-points."anonix.adapters"]
 toml = "my_privacy_plugins.toml_adapter:TOMLAdapter"
 ```
 
-`datamasking-core` discovers all three entry-point groups automatically via `importlib.metadata.entry_points` before validating policies.
+`anonix` discovers all three entry-point groups automatically via `importlib.metadata.entry_points` before validating policies.
 
