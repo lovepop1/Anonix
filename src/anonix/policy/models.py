@@ -400,7 +400,7 @@ class MaskingPolicy(BaseModel):
 
     version: str = Field(
         default="1.0",
-        description="Policy schema version ('1.0'; '3.0' also accepted for compatibility).",
+        description="Policy schema version ('1.0').",
     )
     name: str | None = Field(
         default=None,
@@ -459,11 +459,9 @@ class MaskingPolicy(BaseModel):
         s = str(value).strip()
         if s in ("1", "1.0"):
             return "1.0"
-        if s in ("3", "3.0"):
-            return "3.0"
         raise PolicyValidationError(
-            f"Unsupported policy version '{s}'. Supported versions: '1.0', '3.0'.",
-            detail={"version": s, "supported_versions": ["1.0", "3.0"]},
+            f"Unsupported policy version '{s}'. Supported version: '1.0'.",
+            detail={"version": s, "supported_versions": ["1.0"]},
         )
 
     @model_validator(mode="after")

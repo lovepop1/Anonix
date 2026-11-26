@@ -23,7 +23,7 @@ All structural objects in the policy enforce `extra="forbid"`: any misspelled ke
 ## 2. Top-Level Policy Schema
 
 ```yaml
-version: "1.0"                    # Optional ("1.0" default; "3.0" also accepted)
+version: "1.0"                    # Optional ("1.0" default)
 name: "clinical-export-policy"    # Optional identifier for documentation/auditing
 description: "HIPAA export rules" # Optional human-readable description
 format: "json"                    # Optional: "json" | "xml" | "yaml" | "csv"
@@ -43,7 +43,7 @@ k_anonymity: {...}                # Optional equivalence-class verification/enfo
 
 | Field | Type | Default | Behavior |
 | :--- | :--- | :--- | :--- |
-| `version` | `str` | `"1.0"` | Policy schema version (`"1.0"` or `"3.0"`). |
+| `version` | `str` | `"1.0"` | Policy schema version (`"1.0"`). |
 | `name` | `str \| null` | `null` | Optional policy name. |
 | `description` | `str \| null` | `null` | Optional description of the policy's purpose. |
 | `format` | `str \| null` | `null` | Target format (`"json"`, `"xml"`, `"yaml"`, `"csv"`). When set, **every selector in the policy is syntax-checked at load time** against that format's adapter. Leave `null` only for multi-format policies mixing JSONPath and XPath rules. |

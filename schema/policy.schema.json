@@ -363,7 +363,7 @@
   "properties": {
     "version": {
       "default": "1.0",
-      "description": "Policy schema version ('1.0'; '3.0' also accepted for compatibility).",
+      "description": "Policy schema version ('1.0').",
       "title": "Version",
       "type": "string"
     },

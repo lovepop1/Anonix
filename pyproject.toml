@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "anonix"
-version = "0.1.0"
+version = "0.1.1"
 description = "Declarative, policy-driven, in-memory data masking and k-anonymity library for JSON, XML, YAML, and CSV."
 readme = "README.md"
 requires-python = ">=3.10"

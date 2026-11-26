@@ -19,6 +19,12 @@ def test_rejects_unknown_top_level_policy_key() -> None:
         load_policy_from_dict({"version": "1.0", "ruels": []})
 
 
+def test_rejects_unsupported_policy_version() -> None:
+    for bad_ver in ("3.0", "2.0"):
+        with pytest.raises(PolicyValidationError, match="Unsupported policy version"):
+            load_policy_from_dict({"version": bad_ver, "rules": []})
+
+
 def test_rejects_unregistered_technique_at_load_time() -> None:
     with pytest.raises(PolicyValidationError, match="not registered"):
         load_policy_from_dict(
