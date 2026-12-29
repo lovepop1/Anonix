@@ -5,6 +5,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Typed: PEP 561](https://img.shields.io/badge/typing-PEP_561-informational.svg)](src/anonix/py.typed)
 
+[Demo Videos](demo_videos/README.md) · [YouTube (`@Anonix-j4n`)](https://www.youtube.com/@Anonix-j4n) · [Documentation](#documentation) · [Anonix Gateway](https://github.com/lovepop1/Anonix-gateway)
+
 `anonix` is a standalone, policy-driven Python library and CLI for deterministic and statistical de-identification of structured data (`JSON`, `XML`, `YAML`, and `CSV`) entirely in memory.
 
 It separates **what** is masked (a declarative `MaskingPolicy` in YAML or Python) from **how** documents are parsed, indexed, conflict-resolved, and transformed in RAM.
@@ -233,6 +235,16 @@ class RedactEmailUserTechnique(BaseTechnique):
 ```
 
 Save to a `.py` file and pass `--plugin ./my_plugin.py` on the CLI, import it in Python, or publish an independent plugin package via `[project.entry-points."anonix.techniques"]`.
+
+---
+
+## Demo Videos
+
+Watch narrated walkthroughs on [YouTube (`@Anonix-j4n`)](https://www.youtube.com/@Anonix-j4n) or browse the thumbnail gallery and runnable commands in [`demo_videos/README.md`](demo_videos/README.md):
+
+- [**01 — All 10 Masking Techniques & 4 Formats (`JSON`, `XML`, `YAML`, `CSV`)**](https://www.youtube.com/watch?v=W1f_0BPLolQ) (`3:04`)
+- [**02 — Roles, Subtree Scopes, `k`-Anonymity, Fail-Closed Safety & Plugins**](https://www.youtube.com/watch?v=uTFL2aluqsY) (`2:35`)
+- **Self-Hosted Reverse Proxy & Admin Console (Videos 01–07):** [`Anonix-gateway` Demo Gallery](https://github.com/lovepop1/Anonix-gateway/blob/main/demo_videos/README.md)
 
 ---
 
